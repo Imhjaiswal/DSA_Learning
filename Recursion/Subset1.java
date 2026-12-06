@@ -3,26 +3,39 @@ package Recursion;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Subset1 {
-    List<List<Integer>> subsets (int nums[]) {
-        List<List<Integer>> list = new ArrayList<>();
+public class SubSet1 {
+    // BRUTEFORCE
+    // USING POWERSET 
+    // T.C. - O(2^N * N) & S.C. - O(2^N * N)
 
-        generateSubset(0, nums, new ArrayList<>(), list);
+    // OPTIMAL
+    // T.C. - O(2^N) & S.C. - O(2^N)
+    // THIS CONTAINS UNIQUE ELEMENTS (NON-DUPLICATES)
+    void subsets(int index, int nums[], List<Integer> curr, List<List<Integer>> list) {
+        if (nums == null) return ;
 
-        return list;
+        if (index == nums.length) {
+            list.add(new ArrayList<>(curr));
+        }
+
+        // TAKE
+        curr.add(nums[index]);
+        subsets(index+1, nums, curr, list);
+        // BACKTACK
+        curr.remove(curr.size()-1);
+        // NOT TAKE
+        subsets(index+1, nums, curr, list);
     }
 
-    void generateSubset (int index, int nums[], List<Integer> current, List<List<Integer>> list) {
+    // HERE WE HAVE TO RETURN SUBSET SUMS IN SORTED ORDER
+    // T.C. - O(2^N) & S.C. - O(2^N)
+    void subsetSum(int index, int sum, int nums[], List<Integer> sumSubset) {
         if (index == nums.length) {
-            list.add(new ArrayList<>(current));
-            return;
+            sumSubset.add(sum);
         }
         // TAKE
-        current.add(nums[index]);
-        generateSubset(index+1, nums, current, list);
-        // BACKTRACK
-        current.remove(current.size()-1);
+        subsetSum(index+1, sum+nums[index], nums, sumSubset);
         // NOT TAKE
-        generateSubset(index+1, nums, current, list);
+        subsetSum(index+1, sum, nums, sumSubset);
     }
 }

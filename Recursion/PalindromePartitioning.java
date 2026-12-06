@@ -1,38 +1,41 @@
 package Recursion;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class PalindromePartitioning {
-    List<List<String>> validPalindrome (String str) {
+    List<List<String>> func (String str) {
         List<List<String>> list = new ArrayList<>();
-        
-        solve(0, str, list, new ArrayList<>());
+
+        if (str == null || str.length() == 0) return list;
+
+        palindromePartition(0, str, list, new ArrayList<>());
 
         return list;
     }
 
-    void solve (int index, String str, List<List<String>> list, List<String> current) {
+    void palindromePartition(int index, String str, List<List<String>> list, List<String> curr) {
         if (index == str.length()) {
-            list.add(new ArrayList<>(current));
-            return;
+            list.add(new ArrayList<>(curr));
+            return ;
         }
 
         for (int i=index; i<str.length(); i++) {
-            if(isPalindrome(str, index, i)) {
+            if (validPalindrome(str, index, i)) {
                 // TAKE
-                current.add(str.substring(index, i+1));
-                solve(i+1, str, list, current);
+                curr.add(str.substring(index, i+1));
+                palindromePartition(i+1, str, list, curr);
                 // BACKTRACK
-                current.remove(current.size()-1);
+                curr.remove(curr.size()-1);
             }
         }
     }
 
-    boolean isPalindrome(String str, int start, int end) {
-        while (start <= end) {
-            if (str.charAt(start++) != str.charAt(end--)) {
-                return false;
-            }
+    boolean validPalindrome(String str, int s, int e) {
+        while (s <= e) {
+            if (str.charAt(s) != str.charAt(e)) return false;
+            s++;
+            e--;
         }
         return true;
     }
