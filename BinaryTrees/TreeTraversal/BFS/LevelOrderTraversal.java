@@ -5,7 +5,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
 
-import BinaryTrees.BTRepresentation.TreeNode;
+import BinaryTreeImplementation.BTRepresentation.TreeNode;
+
 
 // T.C. - O(N) & S.C. - O(N)
 public class LevelOrderTraversal {

@@ -27,11 +27,12 @@ public class JobSequencing {
         int maxProfit = 0;
         // Job Scheduling
         for (Job job: jobs) {
-            for (int i=jobs.length; i>=0; i--) {
+            for (int i=jobs.length; i>=1; i--) {
                 if (slots[i] == -1) {
                     slots[i] = job.id;
                     jobCount++;
                     maxProfit += job.profit;
+                    break;
                 }
             }
         }

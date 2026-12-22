@@ -7,7 +7,6 @@ public class SingleElementInSortedArray {
         if (nums == null || nums.length == 0) return -1;
         if (nums.length == 1) return 0;
 
-
         int n = nums.length;
 
         for (int i=1; i<n-1; i++) {

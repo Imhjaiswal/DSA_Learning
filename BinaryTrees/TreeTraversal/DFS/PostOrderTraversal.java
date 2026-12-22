@@ -4,7 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
 
-import BinaryTrees.BTRepresentation.TreeNode;
+import BinaryTreeImplementation.BTRepresentation.TreeNode;
+
 
 public class PostOrderTraversal {
     void postOrder (TreeNode node) {

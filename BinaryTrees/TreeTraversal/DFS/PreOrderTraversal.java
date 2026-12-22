@@ -6,7 +6,8 @@ import java.util.List;
 import java.util.Queue;
 import java.util.Stack;
 
-import BinaryTrees.BTRepresentation.TreeNode;
+import BinaryTreeImplementation.BTRepresentation.TreeNode;
+
 
 public class PreOrderTraversal {
     // T.C. - O(N) & S.C. - O(N)

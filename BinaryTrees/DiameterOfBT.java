@@ -1,4 +1,4 @@
-import BinaryTrees.BTRepresentation.TreeNode;
+import BinaryTreeImplementation.BTRepresentation.TreeNode;
 
 public class DiameterOfBT {
     // BRUTEFORCE
@@ -12,7 +12,7 @@ public class DiameterOfBT {
         int leftDiameter = maxDiameterBT(root.left);
         int rightDiameter = maxDiameterBT(root.right);
 
-        return Math.max(Math.max(lh, rh), Math.max(leftDiameter, rightDiameter));
+        return Math.max((lh + rh), Math.max(leftDiameter, rightDiameter));
     }
 
     int height (TreeNode root) {

@@ -1,4 +1,4 @@
-import BinaryTrees.BTRepresentation.TreeNode;
+import BinaryTreeImplementation.BTRepresentation.TreeNode;
 
 public class MaximumDepthOfBT {
     // T.C. - O(N) & S.C. - O(H)

@@ -1,4 +1,4 @@
-package BinaryTrees;
+package BinaryTreeImplementation;
 
 public class BTRepresentation {
     public class TreeNode {

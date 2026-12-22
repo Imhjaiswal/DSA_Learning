@@ -3,7 +3,7 @@ package TreeTraversal;
 import java.util.List;
 import java.util.Stack;
 
-import BinaryTrees.BTRepresentation.TreeNode;
+import BinaryTreeImplementation.BTRepresentation.TreeNode;
 
 public class AllInOneTraversal {
     // T.C. - O(3N) & S.C. - O(4N)
