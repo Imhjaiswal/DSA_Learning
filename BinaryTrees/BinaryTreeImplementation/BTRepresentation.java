@@ -1,7 +1,7 @@
 package BinaryTreeImplementation;
 
 public class BTRepresentation {
-    public class TreeNode {
+    public static class TreeNode {
         public int data;
         public TreeNode left;
         public TreeNode right;
